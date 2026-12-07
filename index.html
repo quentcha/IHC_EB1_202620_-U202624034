@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ricardo Palma Contigo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="selector" role="navigation" aria-label="Selector de vistas del prototipo">
+    <button type="button" onclick="mostrar(1)" id="s1" class="activo">Pantalla 1: Trabajadores</button>
+    <button type="button" onclick="mostrar(2)" id="s2">Pantalla 2: Adultos mayores</button>
+    <button type="button" onclick="mostrar(3)" id="s3">Pantalla 3: Familia</button>
+  </div>
+
+  <div class="telefono" role="main">
+
+    <!-- PANTALLA 1: TRABAJADORES -->
+    <section class="pantalla activa" id="p1" aria-label="Agendamiento rápido para trabajadores">
+      <div class="top">
+        <span>Ricardo Palma Contigo</span>
+        <button type="button" class="icono-btn" onclick="toggleNotif()" aria-label="Ver notificaciones">🔔</button>
+      </div>
+
+      <div class="cuerpo">
+        <div class="aviso-info" id="notifBox" hidden>
+          <strong>Recordatorios:</strong> Tienes una cita de Medicina General el 15 dic a las 6:30 pm.
+        </div>
+
+        <h3>Hola, María</h3>
+        <p class="subtexto">Gestiona tu cita en pocos pasos según tu disponibilidad.</p>
+
+        <div class="carta">
+          <b>Agendar cita rápida</b>
+
+          <label for="espSelect" class="sr-only">Selecciona una especialidad</label>
+          <select id="espSelect" onchange="actualizarResumen()">
+            <option value="" disabled selected>Selecciona una especialidad</option>
+            <option value="Medicina General">Medicina General</option>
+            <option value="Neurología">Neurología</option>
+            <option value="Cardiología">Cardiología</option>
+          </select>
+
+          <div class="chips" role="group" aria-label="Disponibilidad">
+            <button type="button" class="chip activo" data-dia="Hoy" onclick="seleccionarChip(this)">Hoy</button>
+            <button type="button" class="chip" data-dia="Mañana" onclick="seleccionarChip(this)">Mañana</button>
+            <button type="button" class="chip" data-dia="Esta semana" onclick="seleccionarChip(this)">Esta semana</button>
+          </div>
+
+          <div class="ia">
+            <span class="etiqueta-ia">IA simulada</span>
+            <span id="horarioSugerido">Horario sugerido: Hoy, 6:30 pm</span>
+          </div>
+        </div>
+
+        <div class="resumen" id="resumenCita">
+          💲 <b>Costo:</b> <span id="resCosto">S/ 80</span><br>
+          ✅ <b>Cobertura:</b> <span id="resCobertura">Sí (Plan activo)</span><br>
+          🚌 <b>Traslado estimado:</b> <span id="resTraslado">20 min</span>
+        </div>
+
+        <p class="error-msg" id="err1" hidden>Selecciona una especialidad antes de confirmar.</p>
+        <button type="button" class="principal" onclick="confirmar()">Confirmar cita</button>
+        <div class="ok" id="ok1" hidden>✓ Cita registrada. Te enviaremos un recordatorio.</div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: ADULTOS MAYORES -->
+    <section class="pantalla" id="p2" aria-label="Asistente de salud para adultos mayores">
+      <div class="top grande">
+        <button type="button" class="btn-atras" onclick="mostrar(1)">← Atrás</button>
+        <span>Asistente de salud</span>
+      </div>
+
+      <div class="cuerpo grande">
+        <small>Paso 2 de 4</small>
+        <div class="progreso" aria-hidden="true">
+          <div class="lleno"></div>
+          <div class="lleno"></div>
+          <div></div>
+          <div></div>
+        </div>
+
+        <div class="burbuja">
+          <span class="etiqueta-ia">IA simulada</span><br>
+          ¿Qué sientes hoy?
+        </div>
+
+        <label for="sintomas" class="sr-only">Describe tus síntomas</label>
+        <textarea id="sintomas" rows="3" class="grande" placeholder="Escribe aquí tus síntomas"></textarea>
+
+        <button type="button" class="secundario" onclick="hablar()">🎤 Hablar (simulación)</button>
+        <p class="estado-voz" id="estadoVoz" hidden>Escuchando voz... Se completó un ejemplo de síntoma.</p>
+
+        <p class="error-msg" id="err2" hidden>Escribe o dictar un síntoma para recibir una orientación.</p>
+        <button type="button" class="principal" onclick="analizar()">Analizar síntomas</button>
+
+        <div id="sugerencia" hidden>
+          <div class="resumen">
+            <span class="etiqueta-ia">IA simulada</span><br>
+            Te sugerimos: <b id="espec">Medicina General</b>
+          </div>
+          <button type="button" class="principal" onclick="aceptar()">Sí, continuar</button>
+          <button type="button" class="secundario" onclick="cambiar()">Cambiar especialidad</button>
+        </div>
+
+        <button type="button" class="secundario" onclick="toggleAyuda()">📞 Llamar a una persona</button>
+        <div class="aviso-info" id="ayudaBox" hidden>
+          <strong>Asistencia humana:</strong> Central telefónica (01) 224-2224 o chat con orientador disponible.
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: FAMILIA -->
+    <section class="pantalla" id="p3" aria-label="Gestión de perfiles familiares">
+      <div class="top">
+        <span>Mi familia</span>
+      </div>
+
+      <div class="cuerpo">
+        <div class="avatares" role="tablist" aria-label="Integrantes de la familia">
+          <button type="button" class="avatar activo" onclick="elegir('Yo', this)">
+            <div>👤</div>
+            <span>Yo</span>
+          </button>
+          <button type="button" class="avatar" onclick="elegir('Mamá', this)">
+            <div>👵</div>
+            <span>Mamá</span>
+          </button>
+          <button type="button" class="avatar" onclick="elegir('Mateo', this)">
+            <div>👦</div>
+            <span>Mateo</span>
+          </button>
+          <button type="button" class="avatar" onclick="toggleAgregarFamiliar()">
+            <div>＋</div>
+            <span>Agregar</span>
+          </button>
+        </div>
+
+        <div class="carta" id="formAgregar" hidden>
+          <b>Nuevo familiar</b>
+          <label for="nuevoNombre" class="sr-only">Nombre del familiar</label>
+          <input type="text" id="nuevoNombre" placeholder="Ej. Papá o Lucía">
+          <button type="button" class="secundario" onclick="agregarFamiliar()">Guardar familiar</button>
+        </div>
+
+        <div class="carta">
+          <b id="fCita"></b><br>
+          <span id="fFecha"></span>
+          <span class="estado" id="fEstado"></span>
+        </div>
+
+        <b>Requisitos para la cita</b>
+        <div id="lista" class="lista-req"></div>
+
+        <div class="ia">
+          <span class="etiqueta-ia">IA simulada</span>
+          <span id="fIA"></span>
+        </div>
+
+        <button type="button" class="principal" onclick="agendarParaFamiliar()">
+          Agendar para <span id="fNombre"></span>
+        </button>
+
+        <div class="privacidad-link">
+          🔒 <a href="#" onclick="togglePrivacidad(event)">Privacidad: ¿quién ve estos datos?</a>
+        </div>
+        <div class="aviso-info" id="privacidadBox" hidden>
+          Solo tú y el personal médico autorizado vinculado a la cita tienen acceso. Puedes revocar o revisar permisos en cualquier momento.
+        </div>
+      </div>
+    </section>
+
+    <!-- BARRA INFERIOR COMÚN -->
+    <nav class="barra" aria-label="Navegación principal">
+      <button type="button" id="b1" class="activo" onclick="mostrar(1)"><b>🏠</b>Inicio</button>
+      <button type="button" id="b2" onclick="irACitas()"><b>📅</b>Citas</button>
+      <button type="button" id="b3" onclick="mostrar(3)"><b>👥</b>Familia</button>
+      <button type="button" id="b4" onclick="mostrar(2)"><b>❓</b>Ayuda</button>
+    </nav>
+
+  </div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
